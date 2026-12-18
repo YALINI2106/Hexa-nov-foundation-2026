@@ -3,7 +3,7 @@ package com.model;
 
 import com.enums.Role;
 
-public class User {
+public class   User {
     private long id;
     private String username;
     private String password;

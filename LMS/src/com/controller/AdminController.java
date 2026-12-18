@@ -26,6 +26,7 @@ public class AdminController {
         IO.println("4 to view instructor info");
         IO.println("5 to view course info for specific department");
         IO.println("6 to view course info with sorting options");
+        IO.println("7 to delete users ");
         IO.println("0 to Exit");
         IO.println("---------------------------");
     }

@@ -10,5 +10,6 @@ public interface AuthDao {
     Role login(String username, String password) throws InvalidCredentialsException;
     int getUserId(String username);
 
+
     void signUp(Learner learner);
 }

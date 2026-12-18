@@ -7,6 +7,7 @@ import com.model.Instructor;
 import com.model.User;
 import com.model.Contact;
 import com.utility.DBConnection;
+import com.dto.CourseInstructorStatDto;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -231,5 +232,33 @@ public class AdminRepository {
 
         return list;
 
+    }
+
+    public List<CourseInstructorStatDto> getCourseInstructorStat()  {
+        List<CourseInstructorStatDto> list = new ArrayList<>();
+
+        try(Connection con = DBConnection.dbConnect()) {
+            String sql = """
+                    select i.name, count(c.id) as num_of_courses
+                    from course c
+                    JOIN instructor i ON c.instructor_id = i.id
+                    group by i.name
+                    """;
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rst =  stmt.executeQuery();
+            while(rst.next()){
+                CourseInstructorStatDto dto = new CourseInstructorStatDto(
+                        rst.getString("name"),
+                        rst.getInt("num_of_courses")
+                );
+                list.add(dto);
+            }
+
+        }
+        catch(Exception e){
+            e.printStackTrace();
+            System.out.println(e.getMessage());
+        }
+        return list;
     }
 }

@@ -18,7 +18,7 @@ public class AuthController {
     AuthDao authDao = new AuthDaoImpl();
     Scanner sc = new Scanner(System.in);
     AdminController adminController = new AdminController();
-   LearnerController learnerController = new LearnerController();
+    LearnerController learnerController = new LearnerController();
     public void displayMenu(){
         IO.println("----------LOGIN------------");
         IO.println("1 to Login");
@@ -38,11 +38,14 @@ public class AuthController {
             switch(role){
                 case Role.LEARNER -> {
                     int userId = authDao.getUserId(username);
-
                     learnerController.process(userId);
 
                 }
-                case Role.INSTRUCTOR -> {}
+                case Role.INSTRUCTOR -> {
+                    InstructorController instructorController = new InstructorController();
+                    instructorController.process(username);
+                }
+
                 case Role.ADMIN -> {
                     while(true){
                         adminController.displayMenu();
